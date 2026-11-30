@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fortress America — Master Geopolitical Database (Fictional Universe)</title>
+<meta name="description" content="A fictional geopolitical universe covering 2155–2235: the United States, China, alliances, Mars governance, and canon records. Fiction, not real-world history.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fortress America — Master Geopolitical Database (Fictional Universe)">
+<meta property="og:description" content="A fictional geopolitical universe covering 2155–2235, including great-power competition, alliances, and Mars governance. Fiction, not real-world history.">
+<link rel="canonical" href="https://YOUR-DOMAIN-HERE/">
+<meta name="keywords" content="Fortress America, fictional geopolitics, fictional universe, Mars governance, alliance register, worldbuilding">
+
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --text: #1d1f23;
+    --muted: #5d6170;
+    --line: #e2e0d8;
+    --accent: #1f4e79;
+    --confirmed: #2e7d4f;
+    --established: #1f4e79;
+    --provisional: #b7791f;
+    --gap: #a33b3b;
+    --pending: #6b5b95;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #15171c;
+      --surface: #1f2228;
+      --text: #e8e8ea;
+      --muted: #a2a7b3;
+      --line: #2e323b;
+      --accent: #8fb8e0;
+      --confirmed: #6cc38f;
+      --established: #8fb8e0;
+      --provisional: #e0b165;
+      --gap: #e88a8a;
+      --pending: #b9a8e6;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #15171c;
+    --surface: #1f2228;
+    --text: #e8e8ea;
+    --muted: #a2a7b3;
+    --line: #2e323b;
+    --accent: #8fb8e0;
+    --confirmed: #6cc38f;
+    --established: #8fb8e0;
+    --provisional: #e0b165;
+    --gap: #e88a8a;
+    --pending: #b9a8e6;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+    font-size: 1.02rem;
+  }
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: env(safe-area-inset-top, 0px) 1.25rem 0;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
+  .brand { padding: 0.9rem 0 0.4rem; font-family: system-ui, sans-serif; font-weight: 700; letter-spacing: 0.04em; }
+  .brand span { color: var(--muted); font-weight: 400; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; padding-bottom: 0.7rem; font-family: system-ui, sans-serif; font-size: 0.85rem; }
+  nav.toc a { color: var(--accent); text-decoration: none; padding: 0.15rem 0; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .hero { padding: 3rem 0 2rem; }
+  .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.2; margin: 0 0 0.6rem; }
+  .hero p.lede { font-size: 1.1rem; color: var(--muted); max-width: 42rem; margin: 0; }
+  .notice {
+    margin-top: 1.5rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid var(--provisional);
+    background: var(--surface);
+    font-size: 0.95rem;
+    font-family: system-ui, sans-serif;
+  }
+
+  section { padding: 2.2rem 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 1.6rem; margin: 0 0 0.8rem; }
+  section h3 { font-size: 1.15rem; margin: 1.6rem 0 0.4rem; }
+  p { margin: 0 0 0.9rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.8rem; margin: 1.4rem 0 0.4rem; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; font-family: system-ui, sans-serif; }
+  .stat b { display: block; font-size: 1.4rem; color: var(--accent); }
+  .stat span { font-size: 0.85rem; color: var(--muted); }
+
+  .table-scroll { overflow-x: auto; margin: 0.8rem 0 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: system-ui, sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    font-family: system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+  .confirmed { color: var(--confirmed); }
+  .established { color: var(--established); }
+  .provisional { color: var(--provisional); }
+  .gap { color: var(--gap); }
+  .pending { color: var(--pending); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; margin: 0.8rem 0 1rem; font-family: system-ui, sans-serif; font-size: 0.85rem; }
+
+  .timeline { position: relative; margin: 1rem 0; padding-left: 1.4rem; border-left: 2px solid var(--line); }
+  .timeline .item { position: relative; margin-bottom: 1.3rem; }
+  .timeline .item::before {
+    content: ""; position: absolute; left: -1.95rem; top: 0.45rem;
+    width: 0.75rem; height: 0.75rem; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .timeline .period { font-family: system-ui, sans-serif; font-weight: 700; font-size: 0.95rem; }
+  .timeline .item p { margin: 0.2rem 0 0.4rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; }
+  .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  .card p { font-size: 0.95rem; margin-bottom: 0.5rem; }
+
+  ol.gaps, ul.plain { padding-left: 1.2rem; }
+  ol.gaps li, ul.plain li { margin-bottom: 0.4rem; }
+
+  .next { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.25rem; }
+  .next ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+  .next li { margin-bottom: 0.35rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 1.6rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); font-family: system-ui, sans-serif; font-size: 0.82rem; color: var(--muted); }
+  footer p { margin-bottom: 0.3rem; }
+
+  @media (max-width: 560px) {
+    body { font-size: 0.98rem; }
+    .wrap { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">FORTRESS AMERICA <span>· Master Geopolitical Database</span></div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#sources">Sources</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#actors">Actors</a>
+      <a href="#alliances">Alliances</a>
+      <a href="#economy-military">Economy &amp; Military</a>
+      <a href="#mars">Mars</a>
+      <a href="#power">Power</a>
+      <a href="#canon">Canon</a>
+      <a href="#gaps">Gaps</a>
+      <a href="#next">Next Installment</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Fortress America</h1>
+    <p class="lede">A master reference for a long-range fictional geopolitical universe spanning the 22nd and 23rd centuries: great-power competition, shifting alliances, and the expansion of civilization to Mars.</p>
+    <div class="notice">
+      <strong>Fictional universe.</strong> Every event, actor, figure, and institution on this site belongs to the Fortress America scenario unless stated otherwise. Nothing here is real-world history. Recorded endpoint: <strong>2235</strong>.
+    </div>
+  </div>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <p>Fortress America examines how national power, economic capacity, military policy, diplomacy, technology, and humanitarian conditions interact over time. Its governing principle is that the United States may lead, but its decisions must still produce trade-offs, opposition, costs, and unintended consequences. No country wins every contest automatically.</p>
+    <div class="stats">
+      <div class="stat"><b>2155–2235</b><span>Recorded timeline</span></div>
+      <div class="stat"><b>2235</b><span>Recorded endpoint</span></div>
+      <div class="stat"><b>7</b><span>Major actors tracked</span></div>
+      <div class="stat"><b>11</b><span>Open canon questions</span></div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>Source Base</h2>
+    <p>The only consolidated record is the Master Context &amp; Continuity Brief v1.0 (30 November 2026). It is a starter summary, not a full transcript, and the original installments are not yet available for verification.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Source</th><th>Content</th><th>Reliability</th></tr></thead>
+        <tbody>
+          <tr><td>Master Context v1.0</td><td>Summary timeline 2155–2235, actor descriptions, open items</td><td>Starter document; incomplete</td></tr>
+          <tr><td>Initialization brief</td><td>Task specification and phase structure</td><td>Instructional only; not canon</td></tr>
+          <tr><td>Original installments</td><td>Full year-by-year narrative</td><td>Not available; needed to verify</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <h2>Historical Timeline</h2>
+    <div class="legend">
+      <span class="tag confirmed">Confirmed user choice</span>
+      <span class="tag established">Established narrative</span>
+      <span class="tag provisional">Provisional</span>
+      <span class="tag gap">Gap</span>
+      <span class="tag pending">Pending</span>
+    </div>
+    <div class="timeline">
+      <div class="item">
+        <div class="period">Before / around 2155 <span class="tag provisional">Provisional</span></div>
+        <p>Europe is described as announcing unification into one country. The date and formal name are unverified.</p>
+      </div>
+      <div class="item">
+        <div class="period">2155–2165 <span class="tag established">Established narrative</span></div>
+        <p>The United States takes control of Hong Kong and Tibet. American forces deploy and defensive systems are established in Hong Kong. China responds with alliance-building; the United States focuses on consolidation.</p>
+      </div>
+      <div class="item">
+        <div class="period">2165–2175 <span class="tag established">Established narrative</span></div>
+        <p>A period of global realignment. Africa and South America are described as supporting the United States, and South Asia and the Korean Federation align with America. China’s Global Strategic Alliance (GSA) develops.</p>
+      </div>
+      <div class="item">
+        <div class="period">2175–2185 <span class="tag provisional">Provisional</span></div>
+        <p>The American-African Joint Defense Command, China’s Global Export Expansion Initiative, and the Martian Federal Defense Command are recorded. Dates, membership, and mandates are unverified.</p>
+      </div>
+      <div class="item">
+        <div class="period">2185–2215 <span class="tag gap">No record</span></div>
+        <p>No entries exist for this period. Nothing is inferred.</p>
+      </div>
+      <div class="item">
+        <div class="period">2215–2225 <span class="tag confirmed">Confirmed user choices</span></div>
+        <p>China’s direction is reform. The American direction is a space initiative. The Mars choice is “five-part” (meaning unresolved). The period features global realignment.</p>
+      </div>
+      <div class="item">
+        <div class="period">2225–2235 <span class="tag confirmed">Confirmed user choices</span></div>
+        <p>China’s direction is “essp,” retained verbatim pending clarification. The American direction is a solar initiative. Mars development is federal. The period features global cooperation.</p>
+      </div>
+      <div class="item">
+        <div class="period">2235 onward <span class="tag pending">Pending</span></div>
+        <p>The next installment, 2235–2245, has not begun and awaits user confirmation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="actors">
+    <h2>Major Actors</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>United States</h3>
+        <p>The central actor. Recorded initiatives include strategic consolidation in controlled territories, a space program, a solar energy initiative, and a federal Mars project. Leadership, domestic politics, and budget are not recorded.</p>
+        <span class="tag confirmed">Established</span>
+      </div>
+      <div class="card">
+        <h3>China</h3>
+        <p>A principal strategic competitor. Its path runs from reform (2215–2225) to “essp” (2225–2235), with export expansion and the GSA. Institutions and economic figures are not recorded.</p>
+        <span class="tag confirmed">Direction set by user</span>
+      </div>
+      <div class="card">
+        <h3>Europe / UEF</h3>
+        <p>A unified European political actor. The name “United European Federation” appears in the body text, but the formal name, founding date, and structure are unconfirmed.</p>
+        <span class="tag provisional">Provisional</span>
+      </div>
+      <div class="card">
+        <h3>Russia</h3>
+        <p>A major Eurasian actor whose relationships with China and Europe shift with alliance decisions. No specific policy or capability is recorded.</p>
+        <span class="tag gap">Low detail</span>
+      </div>
+      <div class="card">
+        <h3>Africa and South America</h3>
+        <p>Described as increasingly supporting the United States during 2165–2175. This is not a uniform position, and individual alignments are unspecified.</p>
+        <span class="tag established">Broad outline</span>
+      </div>
+      <div class="card">
+        <h3>South Asia and Korean Federation</h3>
+        <p>Recorded as aligning with the United States. Membership arrangements and dates require confirmation.</p>
+        <span class="tag established">Broad outline</span>
+      </div>
+      <div class="card">
+        <h3>Hong Kong and Tibet</h3>
+        <p>Under direct American administration in the fictional narrative. The legal instruments and exact dates are unrecorded.</p>
+        <span class="tag established">Narrative; legal basis unknown</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="alliances">
+    <h2>International Alliances</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Body</th><th>Status</th><th>Known</th><th>Unknown</th></tr></thead>
+        <tbody>
+          <tr><td>American-African Joint Defense Command</td><td><span class="tag provisional">Provisional</span></td><td>Established 2175–2185</td><td>Membership, structure, mandate</td></tr>
+          <tr><td>China’s GSA</td><td><span class="tag established">Narrative</span></td><td>Develops 2165–2175</td><td>Membership, founding date, mandate</td></tr>
+          <tr><td>Global Export Expansion Initiative</td><td><span class="tag provisional">Provisional</span></td><td>Introduced 2175–2185</td><td>Scope, participants, mandate</td></tr>
+          <tr><td>Martian Federal Defense Command</td><td><span class="tag provisional">Provisional</span></td><td>Recorded 2175–2185</td><td>Structure; relation to Earth</td></tr>
+          <tr><td>EDA</td><td><span class="tag gap">Named only</span></td><td>Appears in open items only</td><td>Definition, membership, mandate</td></tr>
+          <tr><td>South Asia / Korean Federation alignment</td><td><span class="tag established">Narrative</span></td><td>Aligned with America 2165–2175</td><td>Membership and dates</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="economy-military">
+    <h2>Economic and Military Assessment</h2>
+    <h3>Economy</h3>
+    <p>No economic figures are recorded: no GDP, growth, trade, debt, or employment data. Recorded trends are China’s reform and export expansion, and the American space and solar initiatives, all with unspecified scale and financing. No modeled estimates exist. Any future comparison must rest on user-supplied baselines.</p>
+    <h3>Military</h3>
+    <p>The record includes deployments and organizations but no capability data. It covers American forces and defensive systems in Hong Kong, plus the two provisional defense commands. Troop numbers, force inventories, budgets, and doctrine are all unrecorded.</p>
+    <h3>Technology</h3>
+    <p>Recorded developments are the American space initiative (2215–2225), the solar initiative (2225–2235), Hong Kong defensive systems, and Mars development technologies. Readiness, costs, and dependencies have not been established.</p>
+  </section>
+
+  <section id="mars">
+    <h2>Space and Mars Civilization</h2>
+    <div class="cards">
+      <div class="card"><h3>Settlement</h3><p>An earlier branch describes a national settlement model with a city-scale population objective. The figure is not recorded.</p><span class="tag provisional">Branch</span></div>
+      <div class="card"><h3>Governance</h3><p>The user explored federal governance. Federal Mars development was selected for 2225–2235. Constitutional authority, citizenship, and civil rights are unrecorded.</p><span class="tag confirmed">Confirmed choice</span></div>
+      <div class="card"><h3>Development choice</h3><p>The five-part Mars development choice (2215–2225) has an unresolved meaning.</p><span class="tag gap">Unclear</span></div>
+      <div class="card"><h3>Earth relations</h3><p>An earlier branch describes a rival relationship with Earth. Its status is unresolved and it may conflict with the federal path if treated as simultaneous.</p><span class="tag pending">Status open</span></div>
+    </div>
+  </section>
+
+  <section id="power">
+    <h2>Global Power Distribution</h2>
+    <p>The current record supports only qualitative positions, not a ranking. Its advantages and vulnerabilities must be assessed against partners’ capabilities and China’s alliance network. The record does not support a conclusion that the United States dominates every category.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Actor</th><th>Recorded position</th><th>Confidence</th></tr></thead>
+        <tbody>
+          <tr><td>United States</td><td>Central actor; consolidation; space, solar, and Mars initiatives</td><td><span class="tag established">Established</span></td></tr>
+          <tr><td>China</td><td>Principal competitor; reform, export expansion, GSA; “essp” direction</td><td><span class="tag established">Established; direction unclear</span></td></tr>
+          <tr><td>Russia</td><td>Position shifts with alliance decisions</td><td><span class="tag gap">Low</span></td></tr>
+          <tr><td>UEF / Europe</td><td>Unified state; structure unverified</td><td><span class="tag provisional">Provisional</span></td></tr>
+          <tr><td>Africa and South America</td><td>Broadly supportive of the US, 2165–2175</td><td><span class="tag established">Broad outline</span></td></tr>
+          <tr><td>South Asia and Korean Federation</td><td>Aligned with the US; membership unspecified</td><td><span class="tag established">Broad outline</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="canon">
+    <h2>Canon Register</h2>
+    <div class="cards">
+      <div class="card">
+        <h3><span class="tag confirmed">Confirmed user choices</span></h3>
+        <ul class="plain">
+          <li>2215–2225: reform; American space initiative; “five-part” Mars choice; global realignment</li>
+          <li>2225–2235: “essp”; American solar initiative; federal Mars development; global cooperation</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag established">Established narrative</span></h3>
+        <ul class="plain">
+          <li>US takeover of Hong Kong and Tibet (2155–2165)</li>
+          <li>Alignment of Africa, South America, South Asia, and the Korean Federation with the US (2165–2175)</li>
+          <li>Development of China’s GSA (2165–2175)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag provisional">Provisional</span></h3>
+        <ul class="plain">
+          <li>European unification date and name</li>
+          <li>American-African Joint Defense Command</li>
+          <li>Global Export Expansion Initiative</li>
+          <li>Martian Federal Defense Command</li>
+          <li>Hong Kong and Tibet legal instruments</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag pending">Proposed and alternative</span></h3>
+        <ul class="plain">
+          <li>New proposals: none recorded</li>
+          <li>Alternative timeline: the Mars “rival with Earth” branch, kept separate from the main timeline</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="gaps">
+    <h2>Missing Information and Contradictions</h2>
+    <p>No direct contradictions were found between the two uploaded documents. Conflicts with the original installments cannot be checked until they are supplied.</p>
+    <ol class="gaps">
+      <li>Original installments for 2155–2235, needed for verification.</li>
+      <li>Any record for 2185–2215.</li>
+      <li>Formal name and founding date of the unified European state.</li>
+      <li>Legal instruments and dates of the Hong Kong and Tibet takeovers.</li>
+      <li>EDA definition, membership, and mandate.</li>
+      <li>GSA full membership, founding date, and mandate.</li>
+      <li>Structure of the American-African Joint Defense Command.</li>
+      <li>Meaning of “five” in the 2215–2225 Mars choice.</li>
+      <li>Meaning of “essp” in the 2225–2235 China direction.</li>
+      <li>Populations, GDP, defense budgets, technologies, and force inventories.</li>
+      <li>Status of the Mars “rival with Earth” branch.</li>
+    </ol>
+    <p><strong>Ambiguity:</strong> global realignment appears in both 2165–2175 and 2215–2225. It is unclear whether the later instance is a repeat, a continuation, or a new arrangement.</p>
+  </section>
+
+  <section id="next">
+    <h2>Next Installment: 2235–2245</h2>
+    <p>The next installment has not begun. Before it starts, the following must be confirmed:</p>
+    <div class="next">
+      <ol>
+        <li>That the starting point is 2235.</li>
+        <li>The direction for China, the United States, and Mars in this decade.</li>
+        <li>Whether “essp” should be carried forward unchanged.</li>
+        <li>The meaning of “five” in the Mars choice.</li>
+        <li>The status of the Mars “rival with Earth” branch.</li>
+        <li>The definition of the EDA.</li>
+        <li>Any baseline figures for quantitative analysis.</li>
+      </ol>
+    </div>
+    <p style="margin-top:1rem"><strong>Recommended first step:</strong> upload the original installments so that provisional and established entries can be verified.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fortress America is a fictional scenario. Canon classifications follow the Master Context &amp; Continuity Brief v1.0, prepared 30 November 2026.</p>
+    <p>Figures and institutions are fictional and must not be presented as real-world history.</p>
+  </div>
+</footer>
+
+</body>
+</html>
